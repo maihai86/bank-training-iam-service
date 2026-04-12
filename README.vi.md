@@ -23,6 +23,7 @@ Dịch vụ Quản lý Danh tính và Truy cập cho UC-01 (Onboarding & Identit
 Clone master repository: `https://github.com/maihai86/Banking-Training.git`
 Đi tới thư mục master: `cd base-training`
 Clone repository này.
+`git clone https://github.com/maihai86/bank-training-iam-service.git backend-iam-service`
 
 Để phát triển cục bộ, hãy khởi động PostgreSQL + Redis qua Docker:
 
