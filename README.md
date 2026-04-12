@@ -28,6 +28,9 @@ cd base-training
 ```
 
 Then clone this repository into the same directory.
+```bash
+git clone https://github.com/maihai86/bank-training-iam-service.git backend-iam-service
+```
 
 For local development, start PostgreSQL + Redis via Docker:
 
