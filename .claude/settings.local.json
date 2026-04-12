@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new:*)",
+      "Bash(mkdir -p src/IamService.Domain src/IamService.Application src/IamService.Infrastructure src/IamService.Api)",
+      "Bash(mkdir -p tests/IamService.UnitTests tests/IamService.IntegrationTests tests/IamService.ArchitectureTests)",
+      "Bash(dotnet sln:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet ef:*)",
+      "Bash(dotnet tool:*)",
+      "Bash(psql --version)",
+      "Bash(docker exec:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/realms/banking)"
+    ]
+  }
+}
