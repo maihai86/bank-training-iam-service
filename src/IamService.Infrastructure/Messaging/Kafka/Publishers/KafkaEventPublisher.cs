@@ -11,11 +11,16 @@ namespace IamService.Infrastructure.Messaging.Kafka.Publishers;
 public sealed class KafkaEventPublisher : IEventPublisher
 {
     private readonly IBus _bus;
+    private readonly ITopicProducer<UserRegisteredIntegrationEvent> _userRegisteredProducer;
     private readonly ILogger<KafkaEventPublisher> _logger;
 
-    public KafkaEventPublisher(IBus bus, ILogger<KafkaEventPublisher> logger)
+    public KafkaEventPublisher(
+        IBus bus,
+        ITopicProducer<UserRegisteredIntegrationEvent> userRegisteredProducer,
+        ILogger<KafkaEventPublisher> logger)
     {
         _bus = bus;
+        _userRegisteredProducer = userRegisteredProducer;
         _logger = logger;
     }
 
@@ -24,7 +29,7 @@ public sealed class KafkaEventPublisher : IEventPublisher
         switch (domainEvent)
         {
             case UserRegisteredDomainEvent e:
-                await _bus.Publish(new UserRegisteredIntegrationEvent(
+                await _userRegisteredProducer.Produce(new UserRegisteredIntegrationEvent(
                     e.UserId.Value,
                     e.Email.Value,
                     e.PhoneNumber.Value,

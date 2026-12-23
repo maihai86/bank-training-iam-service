@@ -53,6 +53,9 @@ public abstract class IntegrationTestBase : IAsyncLifetime
 
                     services.AddScoped<ITokenService, StubTokenService>();
 
+                    // Last registration wins
+                    services.AddScoped<IEventPublisher, StubEventPublisher>();
+
                     // Override Redis connection
                     services.Configure<Microsoft.Extensions.Caching.StackExchangeRedis.RedisCacheOptions>(
                         options => options.Configuration = _redis.GetConnectionString());

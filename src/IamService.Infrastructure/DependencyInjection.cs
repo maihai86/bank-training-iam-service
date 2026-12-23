@@ -1,3 +1,4 @@
+using IamService.Application.Common.IntegrationEvents;
 using IamService.Application.Common.Interfaces;
 using IamService.Infrastructure.Caching;
 using IamService.Infrastructure.ExternalServices;
@@ -59,8 +60,17 @@ public static class DependencyInjection
 
             x.UsingInMemory((ctx, cfg) =>
             {
-                // In-memory for development/tests; Kafka configured via environment
+                // Primary transport for in-process messaging; integration events leave through the Kafka rider below
                 cfg.ConfigureEndpoints(ctx);
+            });
+
+            x.AddRider(rider =>
+            {
+                rider.AddProducer<UserRegisteredIntegrationEvent>("iam.user-registered");
+
+                rider.UsingKafka((_, kafka) =>
+                    kafka.Host(configuration["Kafka:Bootstraps"]
+                        ?? throw new InvalidOperationException("Kafka:Bootstraps is not configured.")));
             });
         });
 
