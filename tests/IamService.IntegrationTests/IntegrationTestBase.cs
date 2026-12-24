@@ -33,6 +33,8 @@ public abstract class IntegrationTestBase : IAsyncLifetime
             .WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("IntegrationTest");
+                // Outside Development the JWT handler requires an HTTPS authority; no test calls it.
+                builder.UseSetting("Keycloak:Authority", "https://keycloak.test/realms/banking");
 
                 builder.ConfigureServices(services =>
                 {

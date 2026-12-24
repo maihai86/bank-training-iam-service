@@ -123,8 +123,9 @@ dotnet publish -c Release -o ./publish src/IamService.Api/IamService.Api.csproj
 ### Build Docker Image
 
 ```bash
-docker build -t iam-service:latest .
-docker run -p 5001:5001 iam-service:latest
+dotnet publish src/IamService.Api/IamService.Api.csproj -c Release -o publish
+docker build -t iam-service:latest -f Dockerfile publish
+docker run -p 5001:8080 iam-service:latest
 ```
 
 ### Configuration
