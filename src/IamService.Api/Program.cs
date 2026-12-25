@@ -1,3 +1,5 @@
+using IamService.Infrastructure.Persistence.EfCore;
+using Microsoft.EntityFrameworkCore;
 using IamService.Api.Endpoints;
 using IamService.Api.Extensions;
 using IamService.Api.Middleware;
@@ -49,6 +51,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+// Job migration lúc deploy: chạy migration rồi thoát, không mở cổng, không nối Kafka.
+if (args.Contains("--migrate"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<IamDbContext>().Database.MigrateAsync();
+    return;
+}
 
 // Middleware pipeline
 app.UseCors("FrontendPolicy");
